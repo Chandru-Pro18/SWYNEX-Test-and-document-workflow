@@ -1,0 +1,170 @@
+Mock server started at http://127.0.0.1:43131 (this computer only, no real outreach)
+Retry limit: 3 attempts per event. Idempotency key: event_id.
+Health check: HTTP 200 {"status":"ok"}
+
+=== scenario: normal (input/mock-input.json) ===
+GET /api/events -> HTTP 200
+EVENT-0001 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0002 -> FOLLOW_UP (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0003 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0004 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0005 -> ASSIGNED (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0006 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0007 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0008 -> FOLLOW_UP (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0009 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0010 -> ASSIGNED (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0011 -> ESCALATED (SMB Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0012 -> ESCALATED (Enterprise Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0013 -> ESCALATED (Mid-market Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0014 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0015 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0016 -> ESCALATED (SMB Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0017 -> ESCALATED (Mid-market Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0018 -> FOLLOW_UP (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0019 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0020 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0021 -> FOLLOW_UP (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0022 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0023 -> FOLLOW_UP (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0024 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+Route states: ASSIGNED=5 FOLLOW_UP=5 ESCALATED=5 CLOSED=9 NEEDS_REVIEW=0
+API HTTP 200; events=24; unique=24; duplicates skipped=0; NEEDS_REVIEW=0; delivered=24; failed=0; rejected=0; attempts=24; retries=0; server accepted=24; server duplicate acks=0
+Task 3 comparison: 24 of 24 rows are identical
+
+=== scenario: replay (input/mock-input.json) ===
+GET /api/events -> HTTP 200
+EVENT-0001 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0002 -> FOLLOW_UP (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0003 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0004 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0005 -> ASSIGNED (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0006 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0007 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0008 -> FOLLOW_UP (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0009 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0010 -> ASSIGNED (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0011 -> ESCALATED (SMB Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0012 -> ESCALATED (Enterprise Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0013 -> ESCALATED (Mid-market Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0014 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0015 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0016 -> ESCALATED (SMB Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0017 -> ESCALATED (Mid-market Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0018 -> FOLLOW_UP (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0019 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0020 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0021 -> FOLLOW_UP (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0022 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0023 -> FOLLOW_UP (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0024 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+Route states: ASSIGNED=5 FOLLOW_UP=5 ESCALATED=5 CLOSED=9 NEEDS_REVIEW=0
+API HTTP 200; events=24; unique=24; duplicates skipped=0; NEEDS_REVIEW=0; delivered=24; failed=0; rejected=0; attempts=24; retries=0; server accepted=0; server duplicate acks=24
+
+=== scenario: empty (input/empty-input.json) ===
+GET /api/events -> HTTP 200
+No events received. Nothing to route and no webhook calls.
+
+=== scenario: synthetic (input/synthetic-test-events.json) ===
+GET /api/events -> HTTP 200
+SYN-EVENT-0001 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+SYN-EVENT-0002 -> NEEDS_REVIEW (Operations Reviewer)  DELIVERED after 1 attempt(s), HTTP 200
+SYN-EVENT-0003 -> NEEDS_REVIEW (Operations Reviewer)  DELIVERED after 1 attempt(s), HTTP 200
+SYN-EVENT-0004 -> NEEDS_REVIEW (Operations Reviewer)  DELIVERED after 1 attempt(s), HTTP 200
+(no event_id) -> NEEDS_REVIEW (Operations Reviewer)  REJECTED_NO_RETRY after 1 attempt(s), HTTP 400
+Route states: ASSIGNED=1 FOLLOW_UP=0 ESCALATED=0 CLOSED=0 NEEDS_REVIEW=4
+API HTTP 200; events=5; unique=5; duplicates skipped=0; NEEDS_REVIEW=4; delivered=4; failed=0; rejected=1; attempts=5; retries=0; server accepted=4; server duplicate acks=0
+
+=== scenario: duplicates (input/synthetic-duplicate-events.json) ===
+GET /api/events -> HTTP 200
+SYN-DUP-0001 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+SYN-DUP-0002 -> FOLLOW_UP (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+SYN-DUP-0001 -> duplicate skipped (same content)
+SYN-DUP-0003 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+SYN-DUP-0002 -> duplicate skipped (different content; first one kept)
+SYN-DUP-0001 -> duplicate skipped (same content)
+Route states: ASSIGNED=1 FOLLOW_UP=1 ESCALATED=0 CLOSED=1 NEEDS_REVIEW=0
+API HTTP 200; events=6; unique=3; duplicates skipped=3; NEEDS_REVIEW=0; delivered=3; failed=0; rejected=0; attempts=3; retries=0; server accepted=3; server duplicate acks=0
+
+=== scenario: outage (input/mock-input.json) ===
+GET /api/events -> HTTP 200
+EVENT-0001 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0002 -> FOLLOW_UP (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0003 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 3 attempt(s), HTTP 503/503/200
+EVENT-0004 -> ASSIGNED (Enterprise Sales Team)  FAILED_AFTER_RETRIES after 3 attempt(s), HTTP 503/503/503
+EVENT-0005 -> ASSIGNED (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0006 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0007 -> CLOSED (No owner)  DELIVERED after 2 attempt(s), HTTP 503/200
+EVENT-0008 -> FOLLOW_UP (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0009 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0010 -> ASSIGNED (Mid-market Sales Team)  FAILED_AFTER_RETRIES after 3 attempt(s), HTTP 503/503/503
+EVENT-0011 -> ESCALATED (SMB Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0012 -> ESCALATED (Enterprise Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0013 -> ESCALATED (Mid-market Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0014 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0015 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0016 -> ESCALATED (SMB Team Lead)  FAILED_AFTER_RETRIES after 3 attempt(s), HTTP 503/503/503
+EVENT-0017 -> ESCALATED (Mid-market Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0018 -> FOLLOW_UP (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0019 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0020 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0021 -> FOLLOW_UP (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0022 -> ASSIGNED (Enterprise Sales Team)  FAILED_AFTER_RETRIES after 3 attempt(s), HTTP 503/503/503
+EVENT-0023 -> FOLLOW_UP (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0024 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+Route states: ASSIGNED=5 FOLLOW_UP=5 ESCALATED=5 CLOSED=9 NEEDS_REVIEW=0
+API HTTP 200; events=24; unique=24; duplicates skipped=0; NEEDS_REVIEW=0; delivered=20; failed=4; rejected=0; attempts=35; retries=11; server accepted=20; server duplicate acks=1
+
+=== scenario: recovery (input/mock-input.json) ===
+GET /api/events -> HTTP 200
+Recovery run: 4 event(s) selected from failed-events.csv
+EVENT-0004 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0010 -> ASSIGNED (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0016 -> ESCALATED (SMB Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0022 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+Route states: ASSIGNED=3 FOLLOW_UP=0 ESCALATED=1 CLOSED=0 NEEDS_REVIEW=0
+API HTTP 200; events=4; unique=4; duplicates skipped=0; NEEDS_REVIEW=0; delivered=4; failed=0; rejected=0; attempts=4; retries=0; server accepted=4; server duplicate acks=0
+
+=== scenario: rerun (input/mock-input.json) ===
+GET /api/events -> HTTP 200
+EVENT-0001 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0002 -> FOLLOW_UP (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0003 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0004 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0005 -> ASSIGNED (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0006 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0007 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0008 -> FOLLOW_UP (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0009 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0010 -> ASSIGNED (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0011 -> ESCALATED (SMB Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0012 -> ESCALATED (Enterprise Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0013 -> ESCALATED (Mid-market Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0014 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0015 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0016 -> ESCALATED (SMB Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0017 -> ESCALATED (Mid-market Team Lead)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0018 -> FOLLOW_UP (Mid-market Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0019 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0020 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0021 -> FOLLOW_UP (SMB Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0022 -> ASSIGNED (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0023 -> FOLLOW_UP (Enterprise Sales Team)  DELIVERED after 1 attempt(s), HTTP 200
+EVENT-0024 -> CLOSED (No owner)  DELIVERED after 1 attempt(s), HTTP 200
+Route states: ASSIGNED=5 FOLLOW_UP=5 ESCALATED=5 CLOSED=9 NEEDS_REVIEW=0
+API HTTP 200; events=24; unique=24; duplicates skipped=0; NEEDS_REVIEW=0; delivered=24; failed=0; rejected=0; attempts=24; retries=0; server accepted=0; server duplicate acks=24
+
+=== direct test: no real outreach guard ===
+Refusing to call a non-local address: http://example.com
+non-local URL refused=yes; calls made=0; local URL allowed=yes
+T01 Normal input: PASS
+T02 Missing or empty input: PASS
+T03 Constraint violation: PASS
+T04 Repeated events in one feed: PASS
+T05 Repeated run of the same feed: PASS
+T06 Outage: bounded retries and failure list: PASS
+T07 Recovery of the failed events only: PASS
+T08 Re-run after recovery is safe: PASS
+T09 No real outreach (local-only guard): PASS
+
+Validation: 9 of 9 cases passed (see output/validation-results.csv)
