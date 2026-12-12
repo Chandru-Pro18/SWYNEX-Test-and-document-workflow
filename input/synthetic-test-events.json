@@ -1,0 +1,40 @@
+[
+  {
+    "note": "SYNTHETIC test event - valid control row",
+    "event_id": "SYN-EVENT-0001",
+    "lead_id": "SYN-LEAD-0001",
+    "segment": "Enterprise",
+    "status": "open",
+    "attempt": 1
+  },
+  {
+    "note": "SYNTHETIC test event - segment key is missing",
+    "event_id": "SYN-EVENT-0002",
+    "lead_id": "SYN-LEAD-0002",
+    "status": "open",
+    "attempt": 1
+  },
+  {
+    "note": "SYNTHETIC test event - attempt 5 is above the allowed maximum of 3",
+    "event_id": "SYN-EVENT-0003",
+    "lead_id": "SYN-LEAD-0003",
+    "segment": "Mid-market",
+    "status": "pending",
+    "attempt": 5
+  },
+  {
+    "note": "SYNTHETIC test event - status reopened is not an allowed value",
+    "event_id": "SYN-EVENT-0004",
+    "lead_id": "SYN-LEAD-0004",
+    "segment": "Small business",
+    "status": "reopened",
+    "attempt": 2
+  },
+  {
+    "note": "SYNTHETIC test event - event_id key is missing, so there is no idempotency key",
+    "lead_id": "SYN-LEAD-0005",
+    "segment": "Enterprise",
+    "status": "pending",
+    "attempt": 1
+  }
+]

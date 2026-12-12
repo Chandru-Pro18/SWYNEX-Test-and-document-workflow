@@ -1,0 +1,6 @@
+field,example,meaning_or_unit
+event_id,EVENT-0001,Synthetic identifier; preserve as text
+lead_id,LEAD-0001,Synthetic identifier; preserve as text
+segment,Small business,Segment; fictional practice value
+status,closed,Status; fictional practice value
+attempt,1,Attempt; fictional practice value

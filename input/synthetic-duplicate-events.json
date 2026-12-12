@@ -1,0 +1,50 @@
+[
+  {
+    "note": "SYNTHETIC test event - first copy of SYN-DUP-0001",
+    "event_id": "SYN-DUP-0001",
+    "lead_id": "SYN-LEAD-0101",
+    "segment": "Enterprise",
+    "status": "open",
+    "attempt": 1
+  },
+  {
+    "note": "SYNTHETIC test event - first copy of SYN-DUP-0002",
+    "event_id": "SYN-DUP-0002",
+    "lead_id": "SYN-LEAD-0102",
+    "segment": "Mid-market",
+    "status": "pending",
+    "attempt": 2
+  },
+  {
+    "note": "SYNTHETIC test event - exact repeat of SYN-DUP-0001",
+    "event_id": "SYN-DUP-0001",
+    "lead_id": "SYN-LEAD-0101",
+    "segment": "Enterprise",
+    "status": "open",
+    "attempt": 1
+  },
+  {
+    "note": "SYNTHETIC test event - first copy of SYN-DUP-0003",
+    "event_id": "SYN-DUP-0003",
+    "lead_id": "SYN-LEAD-0103",
+    "segment": "Small business",
+    "status": "closed",
+    "attempt": 1
+  },
+  {
+    "note": "SYNTHETIC test event - same event_id as SYN-DUP-0002 but status changed to closed",
+    "event_id": "SYN-DUP-0002",
+    "lead_id": "SYN-LEAD-0102",
+    "segment": "Mid-market",
+    "status": "closed",
+    "attempt": 2
+  },
+  {
+    "note": "SYNTHETIC test event - third copy of SYN-DUP-0001",
+    "event_id": "SYN-DUP-0001",
+    "lead_id": "SYN-LEAD-0101",
+    "segment": "Enterprise",
+    "status": "open",
+    "attempt": 1
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "event_id": "EVENT-0001",
+    "lead_id": "LEAD-0001",
+    "segment": "Small business",
+    "status": "closed",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0002",
+    "lead_id": "LEAD-0002",
+    "segment": "Enterprise",
+    "status": "pending",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0003",
+    "lead_id": "LEAD-0003",
+    "segment": "Enterprise",
+    "status": "open",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0004",
+    "lead_id": "LEAD-0004",
+    "segment": "Enterprise",
+    "status": "open",
+    "attempt": 2
+  },
+  {
+    "event_id": "EVENT-0005",
+    "lead_id": "LEAD-0005",
+    "segment": "Small business",
+    "status": "open",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0006",
+    "lead_id": "LEAD-0006",
+    "segment": "Mid-market",
+    "status": "closed",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0007",
+    "lead_id": "LEAD-0007",
+    "segment": "Small business",
+    "status": "closed",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0008",
+    "lead_id": "LEAD-0008",
+    "segment": "Small business",
+    "status": "pending",
+    "attempt": 2
+  },
+  {
+    "event_id": "EVENT-0009",
+    "lead_id": "LEAD-0009",
+    "segment": "Enterprise",
+    "status": "closed",
+    "attempt": 2
+  },
+  {
+    "event_id": "EVENT-0010",
+    "lead_id": "LEAD-0010",
+    "segment": "Mid-market",
+    "status": "open",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0011",
+    "lead_id": "LEAD-0011",
+    "segment": "Small business",
+    "status": "pending",
+    "attempt": 3
+  },
+  {
+    "event_id": "EVENT-0012",
+    "lead_id": "LEAD-0012",
+    "segment": "Enterprise",
+    "status": "pending",
+    "attempt": 3
+  },
+  {
+    "event_id": "EVENT-0013",
+    "lead_id": "LEAD-0013",
+    "segment": "Mid-market",
+    "status": "open",
+    "attempt": 3
+  },
+  {
+    "event_id": "EVENT-0014",
+    "lead_id": "LEAD-0014",
+    "segment": "Small business",
+    "status": "closed",
+    "attempt": 2
+  },
+  {
+    "event_id": "EVENT-0015",
+    "lead_id": "LEAD-0015",
+    "segment": "Mid-market",
+    "status": "closed",
+    "attempt": 3
+  },
+  {
+    "event_id": "EVENT-0016",
+    "lead_id": "LEAD-0016",
+    "segment": "Small business",
+    "status": "pending",
+    "attempt": 3
+  },
+  {
+    "event_id": "EVENT-0017",
+    "lead_id": "LEAD-0017",
+    "segment": "Mid-market",
+    "status": "pending",
+    "attempt": 3
+  },
+  {
+    "event_id": "EVENT-0018",
+    "lead_id": "LEAD-0018",
+    "segment": "Mid-market",
+    "status": "pending",
+    "attempt": 2
+  },
+  {
+    "event_id": "EVENT-0019",
+    "lead_id": "LEAD-0019",
+    "segment": "Mid-market",
+    "status": "closed",
+    "attempt": 3
+  },
+  {
+    "event_id": "EVENT-0020",
+    "lead_id": "LEAD-0020",
+    "segment": "Enterprise",
+    "status": "closed",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0021",
+    "lead_id": "LEAD-0021",
+    "segment": "Small business",
+    "status": "pending",
+    "attempt": 2
+  },
+  {
+    "event_id": "EVENT-0022",
+    "lead_id": "LEAD-0022",
+    "segment": "Enterprise",
+    "status": "open",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0023",
+    "lead_id": "LEAD-0023",
+    "segment": "Enterprise",
+    "status": "pending",
+    "attempt": 1
+  },
+  {
+    "event_id": "EVENT-0024",
+    "lead_id": "LEAD-0024",
+    "segment": "Mid-market",
+    "status": "closed",
+    "attempt": 2
+  }
+]

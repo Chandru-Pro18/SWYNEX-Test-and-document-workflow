@@ -1,0 +1,25 @@
+event_id,lead_id,segment,status,attempt
+EVENT-0001,LEAD-0001,Small business,closed,1
+EVENT-0002,LEAD-0002,Enterprise,pending,1
+EVENT-0003,LEAD-0003,Enterprise,open,1
+EVENT-0004,LEAD-0004,Enterprise,open,2
+EVENT-0005,LEAD-0005,Small business,open,1
+EVENT-0006,LEAD-0006,Mid-market,closed,1
+EVENT-0007,LEAD-0007,Small business,closed,1
+EVENT-0008,LEAD-0008,Small business,pending,2
+EVENT-0009,LEAD-0009,Enterprise,closed,2
+EVENT-0010,LEAD-0010,Mid-market,open,1
+EVENT-0011,LEAD-0011,Small business,pending,3
+EVENT-0012,LEAD-0012,Enterprise,pending,3
+EVENT-0013,LEAD-0013,Mid-market,open,3
+EVENT-0014,LEAD-0014,Small business,closed,2
+EVENT-0015,LEAD-0015,Mid-market,closed,3
+EVENT-0016,LEAD-0016,Small business,pending,3
+EVENT-0017,LEAD-0017,Mid-market,pending,3
+EVENT-0018,LEAD-0018,Mid-market,pending,2
+EVENT-0019,LEAD-0019,Mid-market,closed,3
+EVENT-0020,LEAD-0020,Enterprise,closed,1
+EVENT-0021,LEAD-0021,Small business,pending,2
+EVENT-0022,LEAD-0022,Enterprise,open,1
+EVENT-0023,LEAD-0023,Enterprise,pending,1
+EVENT-0024,LEAD-0024,Mid-market,closed,2
