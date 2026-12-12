@@ -1,0 +1,32 @@
+digraph G {
+  graph [rankdir=TB, dpi=170, nodesep=0.45, ranksep=0.42, fontname="DejaVu Sans", labelloc=t, fontsize=16, label="Test and Recovery Workflow: Original-to-Output (simulated project, no real outreach)\nBlue = client (WorkflowRunner.java)    Green = mock server (127.0.0.1 only)    Orange = operator action\n ", pad=0.3];
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#eef3fb", color="#2f5fb3", margin="0.18,0.1"];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#444444"];
+
+  in    [label="Input: input/mock-input.json\n(24 sample events, same data as practice-data.csv)", fillcolor="#fff6d8", color="#b08a1a"];
+  guard [label="Safety guard in the client\nonly 127.0.0.1 / localhost is allowed\n(no e-mail, SMS, phone or CRM code exists)", fillcolor="#fff6d8", color="#b08a1a"];
+  run   [label="RUN  (Task 1 to 3 pipeline)\nGET /api/events, skip repeated event_ids,\nvalidate and route, POST with Idempotency-Key = event_id,\nretry 503 up to 3 attempts"];
+  web   [label="Mock webhook\nstores each event_id once\nrepeat gets 200 duplicate=true", fillcolor="#e3f4e3", color="#2e8b57"];
+  res   [shape=diamond, label="Result per event", fillcolor="#fff6d8", color="#b08a1a"];
+  ok    [label="DELIVERED", fillcolor="#e3f4e3", color="#2e8b57"];
+  rej   [label="REJECTED_NO_RETRY (400)\nfix the data, do not retry", fillcolor="#fde8e8", color="#b33a3a"];
+  fail  [label="FAILED_AFTER_RETRIES (503)\nlisted in output/failed-events.csv", fillcolor="#fde8e8", color="#b33a3a"];
+  fix   [label="OPERATOR: repair the webhook,\nthen start the recovery run", fillcolor="#ffe9d0", color="#c46a00"];
+  rec   [label="RECOVERY RUN\nsend only the event_ids from failed-events.csv"];
+  ver   [label="VERIFY: run the whole feed again\nexpect: stored 0 new, 24 duplicate answers,\nevery event stored exactly once, none missing"];
+  out   [label="Output\noutput/*-routed-output.csv   output/failed-events.csv\noutput/integration-log.csv   output/validation-results.csv", fillcolor="#eeeeee", color="#666666"];
+
+  in -> guard -> run;
+  run -> web [label=" one POST per event"];
+  web -> res;
+  res -> ok  [label=" 200"];
+  res -> rej [label=" 400"];
+  res -> fail [label=" still 503\n after 3 attempts"];
+  fail -> fix;
+  fix -> rec;
+  rec -> web [label=" same Idempotency-Key", style=dashed, constraint=false];
+  ok -> ver;
+  rec -> ver;
+  ver -> out;
+  rej -> out;
+}
