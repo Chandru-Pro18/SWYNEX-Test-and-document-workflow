@@ -1,0 +1,129 @@
+scenario,call_no,method,endpoint,http_status,event_id,attempt,waited_ms,detail
+setup,1,GET,/api/health,200,,0,0,ok
+normal,2,GET,/api/events,200,,0,0,ok
+normal,3,POST,/webhook/lead-routed,200,EVENT-0001,1,0,ok
+normal,4,POST,/webhook/lead-routed,200,EVENT-0002,1,0,ok
+normal,5,POST,/webhook/lead-routed,200,EVENT-0003,1,0,ok
+normal,6,POST,/webhook/lead-routed,200,EVENT-0004,1,0,ok
+normal,7,POST,/webhook/lead-routed,200,EVENT-0005,1,0,ok
+normal,8,POST,/webhook/lead-routed,200,EVENT-0006,1,0,ok
+normal,9,POST,/webhook/lead-routed,200,EVENT-0007,1,0,ok
+normal,10,POST,/webhook/lead-routed,200,EVENT-0008,1,0,ok
+normal,11,POST,/webhook/lead-routed,200,EVENT-0009,1,0,ok
+normal,12,POST,/webhook/lead-routed,200,EVENT-0010,1,0,ok
+normal,13,POST,/webhook/lead-routed,200,EVENT-0011,1,0,ok
+normal,14,POST,/webhook/lead-routed,200,EVENT-0012,1,0,ok
+normal,15,POST,/webhook/lead-routed,200,EVENT-0013,1,0,ok
+normal,16,POST,/webhook/lead-routed,200,EVENT-0014,1,0,ok
+normal,17,POST,/webhook/lead-routed,200,EVENT-0015,1,0,ok
+normal,18,POST,/webhook/lead-routed,200,EVENT-0016,1,0,ok
+normal,19,POST,/webhook/lead-routed,200,EVENT-0017,1,0,ok
+normal,20,POST,/webhook/lead-routed,200,EVENT-0018,1,0,ok
+normal,21,POST,/webhook/lead-routed,200,EVENT-0019,1,0,ok
+normal,22,POST,/webhook/lead-routed,200,EVENT-0020,1,0,ok
+normal,23,POST,/webhook/lead-routed,200,EVENT-0021,1,0,ok
+normal,24,POST,/webhook/lead-routed,200,EVENT-0022,1,0,ok
+normal,25,POST,/webhook/lead-routed,200,EVENT-0023,1,0,ok
+normal,26,POST,/webhook/lead-routed,200,EVENT-0024,1,0,ok
+replay,27,GET,/api/events,200,,0,0,ok
+replay,28,POST,/webhook/lead-routed,200,EVENT-0001,1,0,duplicate acknowledged
+replay,29,POST,/webhook/lead-routed,200,EVENT-0002,1,0,duplicate acknowledged
+replay,30,POST,/webhook/lead-routed,200,EVENT-0003,1,0,duplicate acknowledged
+replay,31,POST,/webhook/lead-routed,200,EVENT-0004,1,0,duplicate acknowledged
+replay,32,POST,/webhook/lead-routed,200,EVENT-0005,1,0,duplicate acknowledged
+replay,33,POST,/webhook/lead-routed,200,EVENT-0006,1,0,duplicate acknowledged
+replay,34,POST,/webhook/lead-routed,200,EVENT-0007,1,0,duplicate acknowledged
+replay,35,POST,/webhook/lead-routed,200,EVENT-0008,1,0,duplicate acknowledged
+replay,36,POST,/webhook/lead-routed,200,EVENT-0009,1,0,duplicate acknowledged
+replay,37,POST,/webhook/lead-routed,200,EVENT-0010,1,0,duplicate acknowledged
+replay,38,POST,/webhook/lead-routed,200,EVENT-0011,1,0,duplicate acknowledged
+replay,39,POST,/webhook/lead-routed,200,EVENT-0012,1,0,duplicate acknowledged
+replay,40,POST,/webhook/lead-routed,200,EVENT-0013,1,0,duplicate acknowledged
+replay,41,POST,/webhook/lead-routed,200,EVENT-0014,1,0,duplicate acknowledged
+replay,42,POST,/webhook/lead-routed,200,EVENT-0015,1,0,duplicate acknowledged
+replay,43,POST,/webhook/lead-routed,200,EVENT-0016,1,0,duplicate acknowledged
+replay,44,POST,/webhook/lead-routed,200,EVENT-0017,1,0,duplicate acknowledged
+replay,45,POST,/webhook/lead-routed,200,EVENT-0018,1,0,duplicate acknowledged
+replay,46,POST,/webhook/lead-routed,200,EVENT-0019,1,0,duplicate acknowledged
+replay,47,POST,/webhook/lead-routed,200,EVENT-0020,1,0,duplicate acknowledged
+replay,48,POST,/webhook/lead-routed,200,EVENT-0021,1,0,duplicate acknowledged
+replay,49,POST,/webhook/lead-routed,200,EVENT-0022,1,0,duplicate acknowledged
+replay,50,POST,/webhook/lead-routed,200,EVENT-0023,1,0,duplicate acknowledged
+replay,51,POST,/webhook/lead-routed,200,EVENT-0024,1,0,duplicate acknowledged
+empty,52,GET,/api/events,200,,0,0,ok
+synthetic,53,GET,/api/events,200,,0,0,ok
+synthetic,54,POST,/webhook/lead-routed,200,SYN-EVENT-0001,1,0,ok
+synthetic,55,POST,/webhook/lead-routed,200,SYN-EVENT-0002,1,0,ok
+synthetic,56,POST,/webhook/lead-routed,200,SYN-EVENT-0003,1,0,ok
+synthetic,57,POST,/webhook/lead-routed,200,SYN-EVENT-0004,1,0,ok
+synthetic,58,POST,/webhook/lead-routed,400,,1,0,event_id is missing
+duplicates,59,GET,/api/events,200,,0,0,ok
+duplicates,60,POST,/webhook/lead-routed,200,SYN-DUP-0001,1,0,ok
+duplicates,61,POST,/webhook/lead-routed,200,SYN-DUP-0002,1,0,ok
+duplicates,62,POST,/webhook/lead-routed,200,SYN-DUP-0003,1,0,ok
+outage,63,GET,/api/events,200,,0,0,ok
+outage,64,POST,/webhook/lead-routed,200,EVENT-0001,1,0,ok
+outage,65,POST,/webhook/lead-routed,200,EVENT-0002,1,0,ok
+outage,66,POST,/webhook/lead-routed,503,EVENT-0003,1,0,service unavailable
+outage,67,POST,/webhook/lead-routed,503,EVENT-0003,2,200,service unavailable
+outage,68,POST,/webhook/lead-routed,200,EVENT-0003,3,400,ok
+outage,69,POST,/webhook/lead-routed,503,EVENT-0004,1,0,service unavailable
+outage,70,POST,/webhook/lead-routed,503,EVENT-0004,2,200,service unavailable
+outage,71,POST,/webhook/lead-routed,503,EVENT-0004,3,400,service unavailable
+outage,72,POST,/webhook/lead-routed,200,EVENT-0005,1,0,ok
+outage,73,POST,/webhook/lead-routed,200,EVENT-0006,1,0,ok
+outage,74,POST,/webhook/lead-routed,503,EVENT-0007,1,0,answer lost
+outage,75,POST,/webhook/lead-routed,200,EVENT-0007,2,200,duplicate acknowledged
+outage,76,POST,/webhook/lead-routed,200,EVENT-0008,1,0,ok
+outage,77,POST,/webhook/lead-routed,200,EVENT-0009,1,0,ok
+outage,78,POST,/webhook/lead-routed,503,EVENT-0010,1,0,service unavailable
+outage,79,POST,/webhook/lead-routed,503,EVENT-0010,2,200,service unavailable
+outage,80,POST,/webhook/lead-routed,503,EVENT-0010,3,400,service unavailable
+outage,81,POST,/webhook/lead-routed,200,EVENT-0011,1,0,ok
+outage,82,POST,/webhook/lead-routed,200,EVENT-0012,1,0,ok
+outage,83,POST,/webhook/lead-routed,200,EVENT-0013,1,0,ok
+outage,84,POST,/webhook/lead-routed,200,EVENT-0014,1,0,ok
+outage,85,POST,/webhook/lead-routed,200,EVENT-0015,1,0,ok
+outage,86,POST,/webhook/lead-routed,503,EVENT-0016,1,0,service unavailable
+outage,87,POST,/webhook/lead-routed,503,EVENT-0016,2,200,service unavailable
+outage,88,POST,/webhook/lead-routed,503,EVENT-0016,3,400,service unavailable
+outage,89,POST,/webhook/lead-routed,200,EVENT-0017,1,0,ok
+outage,90,POST,/webhook/lead-routed,200,EVENT-0018,1,0,ok
+outage,91,POST,/webhook/lead-routed,200,EVENT-0019,1,0,ok
+outage,92,POST,/webhook/lead-routed,200,EVENT-0020,1,0,ok
+outage,93,POST,/webhook/lead-routed,200,EVENT-0021,1,0,ok
+outage,94,POST,/webhook/lead-routed,503,EVENT-0022,1,0,service unavailable
+outage,95,POST,/webhook/lead-routed,503,EVENT-0022,2,200,service unavailable
+outage,96,POST,/webhook/lead-routed,503,EVENT-0022,3,400,service unavailable
+outage,97,POST,/webhook/lead-routed,200,EVENT-0023,1,0,ok
+outage,98,POST,/webhook/lead-routed,200,EVENT-0024,1,0,ok
+recovery,99,GET,/api/events,200,,0,0,ok
+recovery,100,POST,/webhook/lead-routed,200,EVENT-0004,1,0,ok
+recovery,101,POST,/webhook/lead-routed,200,EVENT-0010,1,0,ok
+recovery,102,POST,/webhook/lead-routed,200,EVENT-0016,1,0,ok
+recovery,103,POST,/webhook/lead-routed,200,EVENT-0022,1,0,ok
+rerun,104,GET,/api/events,200,,0,0,ok
+rerun,105,POST,/webhook/lead-routed,200,EVENT-0001,1,0,duplicate acknowledged
+rerun,106,POST,/webhook/lead-routed,200,EVENT-0002,1,0,duplicate acknowledged
+rerun,107,POST,/webhook/lead-routed,200,EVENT-0003,1,0,duplicate acknowledged
+rerun,108,POST,/webhook/lead-routed,200,EVENT-0004,1,0,duplicate acknowledged
+rerun,109,POST,/webhook/lead-routed,200,EVENT-0005,1,0,duplicate acknowledged
+rerun,110,POST,/webhook/lead-routed,200,EVENT-0006,1,0,duplicate acknowledged
+rerun,111,POST,/webhook/lead-routed,200,EVENT-0007,1,0,duplicate acknowledged
+rerun,112,POST,/webhook/lead-routed,200,EVENT-0008,1,0,duplicate acknowledged
+rerun,113,POST,/webhook/lead-routed,200,EVENT-0009,1,0,duplicate acknowledged
+rerun,114,POST,/webhook/lead-routed,200,EVENT-0010,1,0,duplicate acknowledged
+rerun,115,POST,/webhook/lead-routed,200,EVENT-0011,1,0,duplicate acknowledged
+rerun,116,POST,/webhook/lead-routed,200,EVENT-0012,1,0,duplicate acknowledged
+rerun,117,POST,/webhook/lead-routed,200,EVENT-0013,1,0,duplicate acknowledged
+rerun,118,POST,/webhook/lead-routed,200,EVENT-0014,1,0,duplicate acknowledged
+rerun,119,POST,/webhook/lead-routed,200,EVENT-0015,1,0,duplicate acknowledged
+rerun,120,POST,/webhook/lead-routed,200,EVENT-0016,1,0,duplicate acknowledged
+rerun,121,POST,/webhook/lead-routed,200,EVENT-0017,1,0,duplicate acknowledged
+rerun,122,POST,/webhook/lead-routed,200,EVENT-0018,1,0,duplicate acknowledged
+rerun,123,POST,/webhook/lead-routed,200,EVENT-0019,1,0,duplicate acknowledged
+rerun,124,POST,/webhook/lead-routed,200,EVENT-0020,1,0,duplicate acknowledged
+rerun,125,POST,/webhook/lead-routed,200,EVENT-0021,1,0,duplicate acknowledged
+rerun,126,POST,/webhook/lead-routed,200,EVENT-0022,1,0,duplicate acknowledged
+rerun,127,POST,/webhook/lead-routed,200,EVENT-0023,1,0,duplicate acknowledged
+rerun,128,POST,/webhook/lead-routed,200,EVENT-0024,1,0,duplicate acknowledged

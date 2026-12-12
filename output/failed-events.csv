@@ -1,0 +1,6 @@
+scenario,event_id,lead_id,route_state,owner,delivery_status,delivery_attempts,last_http_status
+synthetic,,SYN-LEAD-0005,NEEDS_REVIEW,Operations Reviewer,REJECTED_NO_RETRY,1,400
+outage,EVENT-0004,LEAD-0004,ASSIGNED,Enterprise Sales Team,FAILED_AFTER_RETRIES,3,503
+outage,EVENT-0010,LEAD-0010,ASSIGNED,Mid-market Sales Team,FAILED_AFTER_RETRIES,3,503
+outage,EVENT-0016,LEAD-0016,ESCALATED,SMB Team Lead,FAILED_AFTER_RETRIES,3,503
+outage,EVENT-0022,LEAD-0022,ASSIGNED,Enterprise Sales Team,FAILED_AFTER_RETRIES,3,503

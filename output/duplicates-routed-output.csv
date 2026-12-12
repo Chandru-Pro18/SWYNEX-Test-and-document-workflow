@@ -1,0 +1,7 @@
+event_id,lead_id,segment,status,attempt,route_state,owner,reason,delivery_status,delivery_attempts,http_codes,delivery_note
+SYN-DUP-0001,SYN-LEAD-0101,Enterprise,open,1,ASSIGNED,Enterprise Sales Team,status is open and attempt below 3,DELIVERED,1,200,ok
+SYN-DUP-0002,SYN-LEAD-0102,Mid-market,pending,2,FOLLOW_UP,Mid-market Sales Team,status is pending and attempt below 3,DELIVERED,1,200,ok
+SYN-DUP-0001,SYN-LEAD-0101,Enterprise,open,1,NOT_ROUTED,None,duplicate of an earlier event_id,DUPLICATE_SKIPPED,0,none,same content
+SYN-DUP-0003,SYN-LEAD-0103,Small business,closed,1,CLOSED,No owner,status is closed,DELIVERED,1,200,ok
+SYN-DUP-0002,SYN-LEAD-0102,Mid-market,closed,2,NOT_ROUTED,None,duplicate of an earlier event_id,DUPLICATE_SKIPPED,0,none,different content; first one kept
+SYN-DUP-0001,SYN-LEAD-0101,Enterprise,open,1,NOT_ROUTED,None,duplicate of an earlier event_id,DUPLICATE_SKIPPED,0,none,same content

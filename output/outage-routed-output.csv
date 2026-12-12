@@ -1,0 +1,25 @@
+event_id,lead_id,segment,status,attempt,route_state,owner,reason,delivery_status,delivery_attempts,http_codes,delivery_note
+EVENT-0001,LEAD-0001,Small business,closed,1,CLOSED,No owner,status is closed,DELIVERED,1,200,ok
+EVENT-0002,LEAD-0002,Enterprise,pending,1,FOLLOW_UP,Enterprise Sales Team,status is pending and attempt below 3,DELIVERED,1,200,ok
+EVENT-0003,LEAD-0003,Enterprise,open,1,ASSIGNED,Enterprise Sales Team,status is open and attempt below 3,DELIVERED,3,503/503/200,ok
+EVENT-0004,LEAD-0004,Enterprise,open,2,ASSIGNED,Enterprise Sales Team,status is open and attempt below 3,FAILED_AFTER_RETRIES,3,503/503/503,retry limit reached
+EVENT-0005,LEAD-0005,Small business,open,1,ASSIGNED,SMB Sales Team,status is open and attempt below 3,DELIVERED,1,200,ok
+EVENT-0006,LEAD-0006,Mid-market,closed,1,CLOSED,No owner,status is closed,DELIVERED,1,200,ok
+EVENT-0007,LEAD-0007,Small business,closed,1,CLOSED,No owner,status is closed,DELIVERED,2,503/200,server confirmed duplicate
+EVENT-0008,LEAD-0008,Small business,pending,2,FOLLOW_UP,SMB Sales Team,status is pending and attempt below 3,DELIVERED,1,200,ok
+EVENT-0009,LEAD-0009,Enterprise,closed,2,CLOSED,No owner,status is closed,DELIVERED,1,200,ok
+EVENT-0010,LEAD-0010,Mid-market,open,1,ASSIGNED,Mid-market Sales Team,status is open and attempt below 3,FAILED_AFTER_RETRIES,3,503/503/503,retry limit reached
+EVENT-0011,LEAD-0011,Small business,pending,3,ESCALATED,SMB Team Lead,not closed and attempt is 3,DELIVERED,1,200,ok
+EVENT-0012,LEAD-0012,Enterprise,pending,3,ESCALATED,Enterprise Team Lead,not closed and attempt is 3,DELIVERED,1,200,ok
+EVENT-0013,LEAD-0013,Mid-market,open,3,ESCALATED,Mid-market Team Lead,not closed and attempt is 3,DELIVERED,1,200,ok
+EVENT-0014,LEAD-0014,Small business,closed,2,CLOSED,No owner,status is closed,DELIVERED,1,200,ok
+EVENT-0015,LEAD-0015,Mid-market,closed,3,CLOSED,No owner,status is closed,DELIVERED,1,200,ok
+EVENT-0016,LEAD-0016,Small business,pending,3,ESCALATED,SMB Team Lead,not closed and attempt is 3,FAILED_AFTER_RETRIES,3,503/503/503,retry limit reached
+EVENT-0017,LEAD-0017,Mid-market,pending,3,ESCALATED,Mid-market Team Lead,not closed and attempt is 3,DELIVERED,1,200,ok
+EVENT-0018,LEAD-0018,Mid-market,pending,2,FOLLOW_UP,Mid-market Sales Team,status is pending and attempt below 3,DELIVERED,1,200,ok
+EVENT-0019,LEAD-0019,Mid-market,closed,3,CLOSED,No owner,status is closed,DELIVERED,1,200,ok
+EVENT-0020,LEAD-0020,Enterprise,closed,1,CLOSED,No owner,status is closed,DELIVERED,1,200,ok
+EVENT-0021,LEAD-0021,Small business,pending,2,FOLLOW_UP,SMB Sales Team,status is pending and attempt below 3,DELIVERED,1,200,ok
+EVENT-0022,LEAD-0022,Enterprise,open,1,ASSIGNED,Enterprise Sales Team,status is open and attempt below 3,FAILED_AFTER_RETRIES,3,503/503/503,retry limit reached
+EVENT-0023,LEAD-0023,Enterprise,pending,1,FOLLOW_UP,Enterprise Sales Team,status is pending and attempt below 3,DELIVERED,1,200,ok
+EVENT-0024,LEAD-0024,Mid-market,closed,2,CLOSED,No owner,status is closed,DELIVERED,1,200,ok

@@ -1,0 +1,5 @@
+event_id,lead_id,segment,status,attempt,route_state,owner,reason,delivery_status,delivery_attempts,http_codes,delivery_note
+EVENT-0004,LEAD-0004,Enterprise,open,2,ASSIGNED,Enterprise Sales Team,status is open and attempt below 3,DELIVERED,1,200,ok
+EVENT-0010,LEAD-0010,Mid-market,open,1,ASSIGNED,Mid-market Sales Team,status is open and attempt below 3,DELIVERED,1,200,ok
+EVENT-0016,LEAD-0016,Small business,pending,3,ESCALATED,SMB Team Lead,not closed and attempt is 3,DELIVERED,1,200,ok
+EVENT-0022,LEAD-0022,Enterprise,open,1,ASSIGNED,Enterprise Sales Team,status is open and attempt below 3,DELIVERED,1,200,ok

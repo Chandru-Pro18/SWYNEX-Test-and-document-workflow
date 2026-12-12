@@ -1,0 +1,6 @@
+event_id,lead_id,segment,status,attempt,route_state,owner,reason,delivery_status,delivery_attempts,http_codes,delivery_note
+SYN-EVENT-0001,SYN-LEAD-0001,Enterprise,open,1,ASSIGNED,Enterprise Sales Team,status is open and attempt below 3,DELIVERED,1,200,ok
+SYN-EVENT-0002,SYN-LEAD-0002,,open,1,NEEDS_REVIEW,Operations Reviewer,segment is missing,DELIVERED,1,200,ok
+SYN-EVENT-0003,SYN-LEAD-0003,Mid-market,pending,5,NEEDS_REVIEW,Operations Reviewer,attempt must be 1 to 3,DELIVERED,1,200,ok
+SYN-EVENT-0004,SYN-LEAD-0004,Small business,reopened,2,NEEDS_REVIEW,Operations Reviewer,unknown status,DELIVERED,1,200,ok
+,SYN-LEAD-0005,Enterprise,pending,1,NEEDS_REVIEW,Operations Reviewer,event_id is missing,REJECTED_NO_RETRY,1,400,HTTP 400: event_id is missing

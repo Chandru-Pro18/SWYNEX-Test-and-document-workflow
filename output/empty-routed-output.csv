@@ -1,0 +1,1 @@
+event_id,lead_id,segment,status,attempt,route_state,owner,reason,delivery_status,delivery_attempts,http_codes,delivery_note
